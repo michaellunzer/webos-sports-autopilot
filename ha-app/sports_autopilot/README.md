@@ -2,7 +2,7 @@
 
 Runs the scripts in `tools/mac/` on Home Assistant, so no computer has to stay awake.
 
-**Status:** not yet installed on a real Home Assistant.
+**Status:** running on Home Assistant since 2026-12-27.
 
 ## Install
 
