@@ -1,5 +1,5 @@
 name: Sports Autopilot
-version: "0.1.0"
+version: "0.1.1"
 slug: sports_autopilot
 description: Watches the TV's screen, dodges commercials with the Apple TV and mute
 arch:
