@@ -8,6 +8,7 @@ arch:
 startup: application
 boot: manual
 host_network: true
+stdin: true
 map:
   - type: share
     read_only: true

@@ -26,10 +26,13 @@ if [ -z "$TV" ] || [ -z "$ATV" ]; then
   echo "Set tv_host and apple_tv_host in the app's Configuration tab."
   exit 1
 fi
-if [ ! -f "$CONF/appletv.json" ]; then
-  echo "No Apple TV pairing. Put appletv.json in $IMPORT/ and restart."
-  exit 1
-fi
+# The Apple TV's pairing code arrives on stdin (the hassio.addon_stdin action).
+rm -f /tmp/pin
+exec 3<&0
+while read -r line <&3; do
+  code=$(printf '%s' "$line" | tr -dc 0-9)
+  [ -n "$code" ] && echo "$code" > /tmp/pin
+done &
 
 child=
 # watch.py unmutes on SIGTERM, so pass it on and wait.
@@ -42,6 +45,10 @@ while true; do
   if [ ! -f "$CONF/tv-key" ]; then
     echo "Pairing with the TV: choose Yes on the TV screen."
     python /app/capture.py "$TV" "$FRAMES" --minutes 0.05 &
+  elif [ ! -f "$CONF/appletv.json" ]; then
+    echo "Pairing with the Apple TV: send the code shown on the TV to this app."
+    rm -f /tmp/pin
+    python /app/atv_pair.py "$ATV" /tmp/pin &
   else
     python /app/watch.py "$TV" "$ATV" "$FRAMES" "${DRY[@]}" --minutes 1000000 &
   fi
