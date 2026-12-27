@@ -3,4 +3,3 @@ dist/
 *.ppm
 !tests/**/*.ppm
 .DS_Store
-ha-app/sports_autopilot/app/
